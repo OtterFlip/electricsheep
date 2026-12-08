@@ -277,15 +277,12 @@ AC_CHECK_HEADER([boost/system/config.hpp],,
 	[AC_MSG_ERROR([you must install libboost-system to compile electricsheep.])
 ])
 
-AC_CHECK_LIB([boost_system],[main],,
-	[AC_MSG_ERROR([you must install libboost-system to compile electricsheep.])
-])
+dnl Boost.System is header-only since 1.69 and its stub library was
+dnl removed in 1.89, so only link it when it exists.
+BOOST_LDADD=""
+AC_CHECK_LIB([boost_system],[main],[BOOST_LDADD="-lboost_system"])
 
 AC_LANG_POP([C++])
-
-
-
-BOOST_LDADD="-lboost_system"
 
 AC_SUBST(BOOST_LDADD)
 

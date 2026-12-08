@@ -13,13 +13,12 @@
 
 #include	"boost/filesystem/path.hpp"
 #include	"boost/filesystem/operations.hpp"
-#include	"boost/filesystem/convenience.hpp"
+#include	"boost/filesystem.hpp"
 
 using boost::filesystem::path;
 using boost::filesystem::exists;
 using boost::filesystem::no_check;
 using boost::filesystem::directory_iterator;
-using boost::filesystem::extension;
 
 namespace ContentDecoder
 {
@@ -116,10 +115,10 @@ class	CGraphPlaylist : public CPlaylist
 		for( directory_iterator i( _dir ), end; i != end; ++i )
 		{
 			#warning TODO (Keffo#1#): Remove hardcoded extension...
-			if( extension(*i) != ".avi" )
+			if( i->path().extension() != ".avi" )
 				continue;
 
-			std::string file = i->string();
+			std::string file = i->path().string();
 
 			//	Add to collection if it's not already there.
 			gnode_t::iterator k = m_Graph.find( file );
