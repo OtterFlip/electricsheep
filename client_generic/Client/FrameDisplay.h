@@ -5,6 +5,9 @@
 #include	"Player.h"
 #include	"Rect.h"
 #include	"Vector4.h"
+#ifdef LINUX_GNU
+#include "AmbientMusic.h"
+#endif
 
 //#ifndef FRAME_DIAG
 //#define FRAME_DIAG
@@ -128,6 +131,15 @@ class	CFrameDisplay
 				else
 					_spSecondTexture = NULL;
 
+#ifdef LINUX_GNU
+				//	Let the ambient music (if on) take its hints from what is shown.
+				AmbientMusic::AnalyzeFrame( m_spFrameData->Data(), m_spFrameData->Width(), m_spFrameData->Height(), m_spFrameData->Stride(),
+											spSecondFrameData.IsNull() ? NULL : spSecondFrameData->Data(),
+											spSecondFrameData.IsNull() ? 0 : spSecondFrameData->Width(),
+											spSecondFrameData.IsNull() ? 0 : spSecondFrameData->Height(),
+											spSecondFrameData.IsNull() ? 0 : spSecondFrameData->Stride(),
+											_metadata.m_TransitionProgress, _metadata.m_SheepID );
+#endif
 			}
 			else
 			{

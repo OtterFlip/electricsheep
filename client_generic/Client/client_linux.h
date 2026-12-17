@@ -16,6 +16,7 @@
 #include "Timer.h"
 #include "storage.h"
 #include "Settings.h"
+#include "AmbientMusic.h"
 
 /*
 	CElectricSheep_Linux().
@@ -24,6 +25,9 @@
 class	CElectricSheep_Linux : public CElectricSheep
 {
   /*	std::vector<uint32> m_glContextList;*/
+
+	//	Brief on-screen notice shown when the ambient music is toggled.
+	Hud::spCStatsConsole	m_spMusicStatus;
 
 	public:
 			CElectricSheep_Linux() : CElectricSheep()
@@ -59,6 +63,12 @@ class	CElectricSheep_Linux : public CElectricSheep
 
 				if( CElectricSheep::Startup() == false )
 					return false;
+
+				std::string hudFontName = g_Settings()->Get( "settings.player.hudFontName", std::string("Trebuchet MS") );
+				uint32 hudFontSize = static_cast<uint32>( g_Settings()->Get( "settings.player.hudFontSize", 24 ) );
+				m_spMusicStatus = new Hud::CStatsConsole( Base::Math::CRect( 1, 1 ), hudFontName, hudFontSize );
+				m_spMusicStatus->Add( new Hud::CStringStat( "status", "", "" ) );
+				AmbientMusic::SetVolumeDb( (fp4)g_Settings()->Get( "settings.player.MusicVolumeDb", 0 ) );
 
 				//	Start downloader.	This should be moved to client.h!
 				//g_Log->Info( "Starting downloader..." );
@@ -171,6 +181,40 @@ class	CElectricSheep_Linux : public CElectricSheep
 								m_HudManager->Toggle( "displaystats" );	
 								break;
 
+							//	Ambient music.
+							case	DisplayOutput::CKeyEvent::KEY_M:
+							{
+								AmbientMusic::eToggleResult res = AmbientMusic::Toggle();
+								const char *msg = "Ambient music: off";
+								if( res == AmbientMusic::eTurnedOn )
+									msg = "Ambient music: on";
+								else if( res == AmbientMusic::eUnavailable )
+									msg = "Ambient music: no audio output available";
+								((Hud::CStringStat *)m_spMusicStatus->Get( "status" ))->SetSample( msg );
+								m_HudManager->Add( "musicstatus", m_spMusicStatus, 2.5 );
+								break;
+							}
+
+							//	Ambient music volume (Shift+Up / Shift+Down).
+							case	DisplayOutput::CKeyEvent::KEY_VOLUP:
+							case	DisplayOutput::CKeyEvent::KEY_VOLDOWN:
+							{
+								float step = spKey->m_Code == DisplayOutput::CKeyEvent::KEY_VOLUP ? AmbientMusic::kVolumeStepDb : -AmbientMusic::kVolumeStepDb;
+								int32 db = (int32)lroundf( AmbientMusic::ChangeVolumeDb( step ) );
+								g_Settings()->Set( "settings.player.MusicVolumeDb", db );
+								g_Settings()->Commit();		//	remember it even if we do not exit cleanly
+
+								std::stringstream s;
+								s << "Ambient music volume: " << ( db > 0 ? "+" : "" ) << db << " dB";
+								if( db == 0 ) s << " (default)";
+								if( db >= (int32)AmbientMusic::kMaxVolumeDb ) s << " (max)";
+								if( db <= (int32)AmbientMusic::kMinVolumeDb ) s << " (min)";
+								if( !AmbientMusic::IsOn() ) s << "\nMusic is off: press M to turn it on";
+								((Hud::CStringStat *)m_spMusicStatus->Get( "status" ))->SetSample( s.str() );
+								m_HudManager->Add( "musicstatus", m_spMusicStatus, 2.5 );
+								break;
+							}
+
 						case CKeyEvent::KEY_Esc: spDisplay->Close(); break;
 
 							//	All other keys close...
@@ -194,6 +238,7 @@ class	CElectricSheep_Linux : public CElectricSheep
 				try
 				{
 					printf( "CElectricSheep_Linux::Shutdown()\n" );
+					AmbientMusic::Shutdown();
                     CElectricSheep::Shutdown();
 				}
 				catch( Base::CException &_e )

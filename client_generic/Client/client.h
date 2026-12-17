@@ -238,7 +238,12 @@ class	CElectricSheep
 #else
 				"Control" 
 #endif
-				"-F: go full screen (if in window)\nF1: help (this page)\nF2: download status and error log\nF3: render status\nF4: playback status\n\nby Scott Draves and open source programmers all over the world\nElectricSheep.org", "" ) );	
+				"-F: go full screen (if in window)\nF1: help (this page)\nF2: download status and error log\nF3: render status\nF4: playback status\n"
+#ifdef LINUX_GNU
+				"M: ambient music on/off (composed live from the sheep)\n"
+				"Shift-Up/Shift-Down: ambient music volume\n"
+#endif
+				"\nby Scott Draves and open source programmers all over the world\nElectricSheep.org", "" ) );	
 				
 				std::string ver = GetVersion();
                 

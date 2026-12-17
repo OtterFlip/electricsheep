@@ -78,6 +78,9 @@ class	CSettings : public Base::CSingleton<CSettings>
 			void	Set( const std::string &_url, const fp8 _value )			{	if( !m_pStorage ) return; boost::mutex::scoped_lock locker( m_Lock );	m_pStorage->Set( _url, _value );	}
 			void	Set( const std::string &_url, const std::string &_value )	{	if( !m_pStorage ) return; boost::mutex::scoped_lock locker( m_Lock );	m_pStorage->Set( _url, _value );	}
 
+			//	Write settings to disk now (otherwise this happens at shutdown).
+			void	Commit()	{	if( !m_pStorage ) return; boost::mutex::scoped_lock locker( m_Lock );	m_pStorage->Commit();	}
+
 			//	Return boolean.
 			bool Get( const std::string &_url, const bool _default = false )
 			{

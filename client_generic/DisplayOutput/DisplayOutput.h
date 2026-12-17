@@ -70,6 +70,9 @@ class	CKeyEvent : public CEvent
 				KEY_F11,
 				KEY_F12,
 				KEY_Esc,
+				KEY_M,
+				KEY_VOLUP,		//	Shift+Up
+				KEY_VOLDOWN,	//	Shift+Down
 				KEY_NONE
 			};
 

@@ -559,11 +559,13 @@ void CUnixGL::checkClientMessages()
 			case XK_F8:     spEvent->m_Code = CKeyEvent::KEY_F8;	break;
 			case XK_f:      spEvent->m_Code = CKeyEvent::KEY_F;	break;
 			case XK_s:      spEvent->m_Code = CKeyEvent::KEY_s;	break;
+			case XK_m:      spEvent->m_Code = CKeyEvent::KEY_M;	break;
 			case XK_space:	spEvent->m_Code = CKeyEvent::KEY_SPACE;	break;
 			case XK_Left:	spEvent->m_Code = CKeyEvent::KEY_LEFT;	break;
 			case XK_Right:	spEvent->m_Code = CKeyEvent::KEY_RIGHT;	break;
-			case XK_Up:		spEvent->m_Code = CKeyEvent::KEY_UP;	break;
-			case XK_Down:	spEvent->m_Code = CKeyEvent::KEY_DOWN;	break;
+			//	Shift+Up/Down are separate codes so they can never cast a vote.
+			case XK_Up:		spEvent->m_Code = ( xEvent.xkey.state & ShiftMask ) ? CKeyEvent::KEY_VOLUP : CKeyEvent::KEY_UP;	break;
+			case XK_Down:	spEvent->m_Code = ( xEvent.xkey.state & ShiftMask ) ? CKeyEvent::KEY_VOLDOWN : CKeyEvent::KEY_DOWN;	break;
 			case XK_Escape:	spEvent->m_Code = CKeyEvent::KEY_Esc;	break;
         }
 

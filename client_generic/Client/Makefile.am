@@ -29,6 +29,8 @@ Player.cpp \
 main.cpp \
 Voting.cpp \
 Hud.cpp \
+AmbientMusic.cpp \
+AmbientMusicEngine.cpp \
 ../Networking/Upload.cpp \
 ../Networking/Download.cpp \
 ../Networking/Networking.cpp \
@@ -77,7 +79,7 @@ Hud.cpp \
 
 electricsheep_LDADD = -lboost_thread -lboost_filesystem -lglut \
 	$(AVCODEC_LIBS) $(AVFORMAT_LIBS) $(SWSCALE_LIBS) $(AVUTIL_LIBS) $(LUA_LIBS) $(GLU_LIBS) $(GLEE_LIBS) $(BOOST_LDADD) \
-	$(CURL_LIBS) $(PNG_LIBS) $(XRENDER_LIBS) $(LIBGTOP_LIBS) $(XRENDER_LIBS)
+	$(CURL_LIBS) $(PNG_LIBS) $(XRENDER_LIBS) $(LIBGTOP_LIBS) $(XRENDER_LIBS) -ldl
 
 AM_CXXFLAGS = $(linux_CFLAGS) $(AVCODEC_CFLAGS) $(AVFORMAT_CFLAGS) $(SWSCALE_CFLAGS) $(AVUTIL_CFLAGS) $(LIBGTOP_CFLAGS) \
 	$(LUA_CFLAGS) $(GLU_CFLAGS) $(GLEE_CFLAGS) $(CURL_CFLAGS) $(PNG_CFLAGS) $(LUA_CFLAGS) $(XRENDER_CFLAGS) $(BOOST_CXXFLAGS) -lrt -lz -lGL \
